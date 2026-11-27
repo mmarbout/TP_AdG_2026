@@ -32,35 +32,8 @@ lien vers le github des programmes:
 
 [tinymapper](https://github.com/js2264/tinyMapper)
 
-* hicstuff
+Pour cela, nous allons utilisons micromamba qui est un système de gestion de paquets et d'environnement open-source qui fonctionne sous Windows, macOS et Linux. Micromamba installe, exécute et met à jour rapidement les paquets et leurs dépendances. Micromamba crée, enregistre, charge et bascule facilement entre les environnements sur votre ordinateur local.
 
-pour hicstuff, c'st relativement simple
-
-```sh
-pip install hicstuff
-```
-
-on peut vérifier facilement que tout est ok en appelant la doc de hicstuff.
-
-```sh
-hicstuff --help
-```
-
-il faut également vérifier la version que vous avez (nous devons avoir la version 4.0.0).
-
-```sh
-hicstuff --version
-```
-
-si vous n'avez pas la bonne version ... voici la commande à faire
-
-```sh
-pip install hicstuff --upgrade
-```
-
-* tinymapper
-
-Pour tinymapper nous allons utilisons micromamba qui est un système de gestion de paquets et d'environnement open-source qui fonctionne sous Windows, macOS et Linux. Micromamba installe, exécute et met à jour rapidement les paquets et leurs dépendances. Micromamba crée, enregistre, charge et bascule facilement entre les environnements sur votre ordinateur local.
 
 lien vers le github du programme:
 
@@ -69,8 +42,8 @@ lien vers le github du programme:
 ```sh
 "${SHELL}" <(curl -L micro.mamba.pm/install.sh)
 ```
-répondez aux différentes questions que vous pose le terminal sur les chemins d'accès et autre...
 
+répondez aux différentes questions que vous pose le terminal sur les chemins d'accès et autre...
 
 une fois installé , nous pouvons vérifier que tout se passe bien en faisant un update de micromaba
 
@@ -78,7 +51,52 @@ une fois installé , nous pouvons vérifier que tout se passe bien en faisant un
 micromamba self-update
 ```
 
-il est alors possible de créer un environnement pour notre programme tinymapper
+
+* hicstuff
+
+on commence par créer l'environnement 
+
+```sh
+micromamba create -n hicstuff bioconda::hicstuff==3.2.5
+```
+
+il faut ensuite activer l'envrionnement
+
+```sh
+micromamba activate hicstuff
+```
+
+on peut vérifier facilement que tout est ok en appelant la doc de hicstuff.
+
+```sh
+hicstuff --help
+```
+
+il faut également vérifier la version que vous avez (nous devons avoir la version 3.2.5).
+
+```sh
+hicstuff --version
+```
+
+petit piège de dernière minute ... il y a eu des changements dans les dépendances du programme et il faut fixer certaines versions.
+
+```sh
+pip install pandas==3.0.3
+pip install cooler==0.10.4
+pip install dask==2026.3.0
+```
+
+pour désactiver l'environnement, il suffit de taper la commande suivante
+
+```sh
+micromamba deactivate
+```
+
+
+* tinymapper
+
+Pour tinymapper, c'est très similaire:
+
 
 ```sh
 micromamba env create -n tinymapper -f https://raw.githubusercontent.com/js2264/tinyMapper/refs/heads/master/env/conda-lock.yml -y
