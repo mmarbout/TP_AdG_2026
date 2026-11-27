@@ -52,13 +52,19 @@ micromamba self-update
 il est alors possible de créer un environnement dédié à notre logiciel hicstuff.
 
 ```sh
-micromamba create -n hicstuff bioconda::hicstuff==3.2.5
+micromamba create -n hicstuff
 ```
 
-il faut ensuite activer l'envrionnement pour pouvoir utiliser hicstuff
+il faut ensuite activer l'envrionnement
 
 ```sh
 micromamba activate hicstuff
+```
+
+puis installer le programme via Pip
+
+```sh
+pip install hicstuff
 ```
 
 on peut vérifier facilement que tout est ok en appelant la doc de hicstuff.
@@ -67,18 +73,16 @@ on peut vérifier facilement que tout est ok en appelant la doc de hicstuff.
 hicstuff --help
 ```
 
-il faut également vérifier la version que vous avez (nous devons avoir la version 3.2.5).
+il faut également vérifier la version que vous avez (nous devons avoir la version 4.0.0).
 
 ```sh
 hicstuff --version
 ```
 
-petit piège de dernière minute ... il y a eu des changements dans les dépendances de hicstuff ... nous y travaillons mais en attendant qu'une nouvelle version de notre package soit disponible, on va devoir modifier les versions de certaines dépendances.
+si vous n'avez pas la bonne version ... voici la commande à faire
 
 ```sh
-pip install pandas==3.0.3
-pip install cooler==0.10.4
-pip install dask==2026.3.0
+pip install hicstuff --upgrade
 ```
 
 pour désactiver l'environnement, il suffit de taper la commande suivante
